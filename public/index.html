@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="km"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yon khemra</title>
+    <style>
+      .container {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        width: 90%;
+        max-width: 500px;
+        text-align: center;
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+      }
+
+      .container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      input[type="password"],
+      input[type="text"],
+      input[type="number"],
+      select {
+        width: calc(100% - 24px);
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        box-sizing: border-box;
+      }
+
+      button {
+        padding: 10px;
+        margin: 8px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        background: #3498db;
+        color: white;
+        font-size: 16px;
+      }
+
+      button:hover {
+        background: #2980b9;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        border: 1px solid #e0e0e0;
+        text-align: left;
+      }
+
+      th {
+        background-color: #e9ecef;
+        color: #495057;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 14px;
+      }
+
+      .total-box {
+        background-color: #e9f0ff;
+        border: 1px dashed #007bff;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      body {
+        font-family: "Khmer OS", "Noto Sans Khmer", sans-serif;
+        margin: 0;
+        padding: 20px;
+        background-color: #f7f9fc;
+        color: #333;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      h1,
+      h2 {
+        text-align: center;
+        color: #1a5276;
+      }
+
+      .back-btn {
+        width: auto;
+        padding: 8px 12px;
+        background-color: #6c757d;
+        color: white;
+        float: left;
+        margin-bottom: 20px;
+      }
+
+      .back-btn:hover {
+        background-color: #5a6268;
+      }
+
+      body {
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        transition: background 0.5s ease;
+      }
+
+      .container {
+        animation: fadeIn 0.6s ease-out;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #e0e0e0;
+      }
+
+      .container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, #3498db, #2ecc71, #f1c40f);
+        border-radius: 8px 8px 0 0;
+      }
+
+      input[type="text"]:focus,
+      input[type="number"]:focus,
+      input[type="password"]:focus {
+        border-color: #3498db;
+        box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        background-color: #f0f8ff;
+        transform: scale(1.02);
+      }
+
+      button {
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      button:active {
+        transform: translateY(1px);
+      }
+
+      .total-box {
+        background: linear-gradient(135deg, #a8e6cf, #dcedc8);
+        border: 2px solid #4caf50;
+        animation: pulse 2s infinite alternate;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulse {
+        from {
+          box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4);
+        }
+        to {
+          box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+        }
+      }
+
+      .input-group {
+        position: relative;
+        margin: 15px 0;
+      }
+
+      .input-group label {
+        position: absolute;
+        left: 12px;
+        top: 14px;
+        font-size: 16px;
+        color: #999;
+        pointer-events: none;
+        transition: 0.3s ease all;
+      }
+
+      .input-group input:focus + label,
+      .input-group input:not(:placeholder-shown) + label {
+        top: -10px;
+        left: 8px;
+        font-size: 12px;
+        color: #3498db;
+        background: white;
+        padding: 0 4px;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          width: 95%;
+          padding: 20px;
+        }
+        button {
+          width: 100%;
+          margin: 8px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="dashboard" class="container">
+      <h1>📦 ស្តុកទំនិញ</h1>
+      <div class="flex">
+        <button onclick="showPage('sellPage')">🛒 លក់ទំនិញ</button>
+        <button onclick="showPage('checkStockPage')">📊 ពិនិត្យស្តុក</button>
+        <button onclick="showPage('addStockPage')">➕ បន្ថែមស្តុក</button>
+        <button onclick="showPage('moneyPage')">💵 ប្រាក់</button>
+      </div>
+    </div>
+
+    <div id="sellPage" class="container hidden">
+      <button class="back-btn" onclick="backToDashboard()">
+        ត្រឡប់ក្រោយ ➤
+      </button>
+      <h2>🛒 លក់ទំនិញ</h2>
+      <div class="input-group">
+        <input type="text" id="customerName" placeholder=" " list="customerList" oninput="updateCustomerList()">
+        <label>ឈ្មោះអតិថិជន</label>
+      </div>
+      <datalist id="customerList"></datalist>
+
+      <div class="input-group">
+        <input type="text" id="itemName" placeholder=" " oninput="autoFillSell()">
+        <label>ឈ្មោះទំនិញ</label>
+      </div>
+
+      <div class="input-group">
+        <input type="number" id="sellQty" placeholder=" " min="1">
+        <label>ចំនួនដែលលក់</label>
+      </div>
+
+      <div class="input-group">
+        <input type="number" id="itemPrice" placeholder=" " readonly="">
+        <label>តម្លៃក្នុង១ឯកតា</label>
+      </div>
+
+      <button onclick="sellItem()">លក់</button>
+      <div class="total-box" id="totalSaleBox">សរុប៖ $0.00</div>
+      <button onclick="showPage('checkItemPage')">🔍 ពិនិត្យការលក់</button>
+    </div>
+
+    <div id="checkItemPage" class="container hidden">
+      <button class="back-btn" onclick="backToDashboard()">
+        ត្រឡប់ក្រោយ ➤
+      </button>
+      <h2>🔍 ព័ត៌មានការលក់</h2>
+      <select id="customerSelect" onchange="loadCustomerSales()"><option value="">ជ្រើសរើសអតិថិជន</option></select>
+
+      <div style="margin: 10px 0">
+        <strong id="saleCustomer">អតិថិជន៖ --</strong><br>
+        <small id="saleDate">កាលបរិច្ឆេទ៖ --</small>
+      </div>
+
+      <table id="salesDetailTable">
+        <tbody><tr>
+          <th>កូដ</th>
+          <th>ឈ្មោះ</th>
+          <th>ចំនួន</th>
+          <th>តម្លៃ</th>
+          <th>សរុប</th>
+          <th>សកម្មភាព</th>
+        </tr>
+      </tbody></table>
+      <div class="total-box" id="detailTotalBox"></div>
+      <button onclick="clearCurrentCustomerSales()" style="background: #d9534f; width: 100%; margin-top: 20px">
+        🗑️ លុបទិន្នន័យអតិថិជន
+      </button>
+    </div>
+
+    <div id="addStockPage" class="container hidden">
+      <button class="back-btn" onclick="backToDashboard()">
+        ត្រឡប់ក្រោយ ➤
+      </button>
+      <h2>➕ បន្ថែមទំនិញចូលស្តុក</h2>
+      <div class="input-group">
+        <input type="text" id="addCode" placeholder=" ">
+        <label>លេខកូដ</label>
+      </div>
+      <div class="input-group">
+        <input type="text" id="addName" placeholder=" ">
+        <label>ឈ្មោះទំនិញ</label>
+      </div>
+      <div class="input-group">
+        <input type="number" id="addQty" placeholder=" " min="1" oninput="updateAddTotals()">
+        <label>ចំនួន</label>
+      </div>
+      <div class="input-group">
+        <input type="number" id="addPrice" placeholder=" " step="0.01" oninput="updateAddTotals()">
+        <label>តម្លៃក្នុង១ឯកតា</label>
+      </div>
+      <div class="total-box" id="addTotalBox"></div>
+      <button onclick="addStockItem()">បន្ថែម</button>
+      <div id="addStockTime"></div>
+    </div>
+
+    <div id="checkStockPage" class="container hidden">
+      <button class="back-btn" onclick="backToDashboard()">
+        ត្រឡប់ក្រោយ ➤
+      </button>
+      <h2>📦 ស្តុកបច្ចុប្បន្ន</h2>
+      <div id="checkStockTime"></div>
+      <div class="total-box" id="stockTotalBox">តម្លៃសរុបស្តុក៖ $0.00</div>
+      <table id="stockTable">
+        <tbody><tr>
+          <th>កូដ</th>
+          <th>ឈ្មោះ</th>
+          <th>ចំនួន</th>
+          <th>តម្លៃ</th>
+          <th>សរុប</th>
+          <th>សកម្មភាព</th>
+        </tr>
+      </tbody></table>
+    </div>
+
+    <div id="moneyPage" class="container hidden">
+      <button class="back-btn" onclick="backToDashboard()">
+        ត្រឡប់ក្រោយ ➤
+      </button>
+      <h2>💵 កំណត់រូបិយប័ណ្ណ</h2>
+      <label>ជ្រើសរើសរូបិយប័ណ្ណ</label>
+      <div style="margin: 10px 0">
+        <label><input type="radio" name="currency" value="usd" id="currencyUSD">
+          ដុល្លារ ($)</label><br>
+        <label><input type="radio" name="currency" value="riel" id="currencyRiel">
+          រៀល (៛)</label>
+      </div>
+      <label>1 ដុល្លារ = ? រៀល</label>
+      <input type="number" id="rielRate" placeholder="4100" value="4100">
+      <button onclick="saveMoneySettings()">រក្សាទុក</button>
+    </div>
+
+    <script>
+      let stock = JSON.parse(localStorage.getItem("stock")) || [];
+      let sales = JSON.parse(localStorage.getItem("sales")) || [];
+      let currency = localStorage.getItem("currency") || "usd";
+      let rielRate = parseInt(localStorage.getItem("rielRate")) || 4100;
+
+      function fmt(x) {
+        return parseFloat(x).toFixed(2);
+      }
+
+      function toRiel(usd) {
+        return Math.round(usd * rielRate);
+      }
+
+      function formatTotal(usd) {
+        if (currency === "usd") {
+          return `$${fmt(usd)}`;
+        } else {
+          return `${toRiel(usd).toLocaleString()} ៛`;
+        }
+      }
+
+      function updateAllTotals() {
+        updateTotalSale();
+        renderStockTable();
+        if (
+          !document.getElementById("addStockPage").classList.contains("hidden")
+        ) {
+          updateAddTotals();
+        }
+        if (
+          !document.getElementById("checkItemPage").classList.contains("hidden")
+        ) {
+          loadCustomerSales();
+        }
+      }
+
+      function saveMoneySettings() {
+        const currencyInput = document.querySelector(
+          'input[name="currency"]:checked'
+        );
+        if (!currencyInput) {
+          return alert("សូមជ្រើសរើសរូបិយប័ណ្ណ!");
+        }
+        const newCurrency = currencyInput.value;
+
+        const newRate = parseInt(document.getElementById("rielRate").value);
+        if (isNaN(newRate) || newRate <= 0) {
+          return alert("សូមបញ្ចូលអត្រាប្តូររៀលត្រឹមត្រូវ!");
+        }
+
+        currency = newCurrency;
+        rielRate = newRate;
+
+        localStorage.setItem("currency", currency);
+        localStorage.setItem("rielRate", rielRate);
+        document.getElementById("currencyUSD").checked = currency === "usd";
+        document.getElementById("currencyRiel").checked = currency === "riel";
+        document.getElementById("rielRate").value = rielRate;
+
+        updateAllTotals();
+        alert("កំណត់រូបិយប័ណ្ណរួចរាល់!");
+      }
+
+      function saveData() {
+        localStorage.setItem("stock", JSON.stringify(stock));
+        localStorage.setItem("sales", JSON.stringify(sales));
+      }
+
+      window.addEventListener("beforeunload", saveData);
+
+      function showPage(id) {
+        document
+          .querySelectorAll(".container")
+          .forEach((el) => el.classList.add("hidden"));
+        const page = document.getElementById(id);
+        page.classList.remove("hidden");
+        page.style.animation = "fadeIn 0.6s";
+
+        if (id === "checkStockPage") renderStockTable();
+        if (id === "addStockPage") {
+          updateAddStockTime();
+          updateAddTotals();
+        }
+        if (id === "checkItemPage") {
+          updateCustomerSelect();
+          clearCustomerView();
+        }
+        if (id === "sellPage") updateCustomerList();
+        if (id === "moneyPage") {
+          document.getElementById("currencyUSD").checked = currency === "usd";
+          document.getElementById("currencyRiel").checked = currency === "riel";
+          document.getElementById("rielRate").value = rielRate;
+        }
+      }
+
+      function backToDashboard() {
+        saveData();
+        document
+          .querySelectorAll(".container")
+          .forEach((el) => el.classList.add("hidden"));
+        document.getElementById("dashboard").classList.remove("hidden");
+        document.getElementById("dashboard").style.animation = "fadeIn 0.6s";
+      }
+
+      function updateCustomerList() {
+        const input = document.getElementById("customerName");
+        const datalist = document.getElementById("customerList");
+        if (!input || !datalist) return;
+        datalist.innerHTML = "";
+        const filter = input.value.toLowerCase();
+        const seen = new Set();
+        for (let i = sales.length - 1; i >= 0; i--) {
+          const name = sales[i].customer;
+          if (!seen.has(name) && name.toLowerCase().includes(filter)) {
+            seen.add(name);
+            const opt = document.createElement("option");
+            opt.value = name;
+            datalist.appendChild(opt);
+          }
+        }
+      }
+
+      function updateCustomerSelect() {
+        const select = document.getElementById("customerSelect");
+        select.innerHTML = '<option value="">ជ្រើសរើសអតិថិជន</option>';
+        const seen = new Set();
+        const customers = [];
+        for (let i = sales.length - 1; i >= 0; i--) {
+          const name = sales[i].customer;
+          if (!seen.has(name)) {
+            seen.add(name);
+            customers.push(name);
+          }
+        }
+        customers.forEach((name) => {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          select.appendChild(opt);
+        });
+      }
+
+      function sellItem() {
+        const customer = document.getElementById("customerName").value.trim();
+        const name = document.getElementById("itemName").value.trim();
+        const qty = parseInt(document.getElementById("sellQty").value);
+        const item = stock.find((i) =>
+          i.name.toLowerCase().includes(name.toLowerCase())
+        );
+
+        if (!customer || !name || !qty) return alert("បំពេញគ្រប់ចន្លោះ!");
+        if (!item) return alert("មិនឃើញទំនិញ!");
+        if (qty > item.qty) return alert(`ចំនួនលើស! នៅសល់ ${item.qty}។`);
+
+        const price = item.price;
+        const total = qty * price;
+
+        sales.push({
+          id: Date.now(),
+          customer,
+          code: item.code,
+          name: item.name,
+          qty,
+          price,
+          total,
+          dateStr: new Date().toLocaleString(),
+        });
+
+        item.qty -= qty;
+        item.total = item.qty * item.price;
+
+        saveData();
+        updateCustomerList();
+        updateCustomerSelect();
+        updateTotalSale();
+        renderStockTable();
+
+        document.getElementById("itemName").value = "";
+        document.getElementById("sellQty").value = "";
+        document.getElementById("itemPrice").value = "";
+
+        const audio = new Audio(
+          "https://assets.mixkit.co/sfx/preview/mixkit-cash-register-beep-1170.mp3"
+        );
+        audio.volume = 0.3;
+        audio.play().catch(() => {});
+
+        alert(" លក់រួចរាល់!");
+      }
+
+      function updateTotalSale() {
+        const total = sales.reduce((sum, s) => sum + s.total, 0);
+        document.getElementById("totalSaleBox").textContent =
+          "សរុប៖ " + formatTotal(total);
+      }
+
+      function autoFillSell() {
+        const name = document.getElementById("itemName").value.trim();
+        if (!name) {
+          document.getElementById("itemPrice").value = "";
+          return;
+        }
+        const item = stock.find((i) =>
+          i.name.toLowerCase().includes(name.toLowerCase())
+        );
+        if (item) {
+          document.getElementById("itemPrice").value = item.price;
+        } else {
+          document.getElementById("itemPrice").value = "";
+        }
+      }
+
+      function renderStockTable() {
+        const table = document.getElementById("stockTable");
+        while (table.rows.length > 1) table.deleteRow(1);
+        let totalValue = 0;
+        stock.forEach((item) => {
+          totalValue += item.total;
+          const tr = table.insertRow();
+          tr.innerHTML = `
+            <td>${item.code}</td>
+            <td>${item.name}</td>
+            <td>${item.qty}</td>
+            <td>${
+              currency === "usd"
+                ? `$${item.price.toFixed(2)}`
+                : `${toRiel(item.price).toLocaleString()} ៛`
+            }</td>
+            <td>${
+              currency === "usd"
+                ? `$${item.total.toFixed(2)}`
+                : `${toRiel(item.total).toLocaleString()} ៛`
+            }</td>
+            <td>
+              <button onclick="editStock('${item.code}')">កែ</button>
+              <button onclick="deleteStock('${item.code}')">លុប</button>
+            </td>
+          `;
+          table.appendChild(tr);
+        });
+        document.getElementById("stockTotalBox").textContent =
+          "តម្លៃសរុបស្តុក៖ " + formatTotal(totalValue);
+        document.getElementById(
+          "checkStockTime"
+        ).innerHTML = `<small>ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ៖ ${new Date().toLocaleString()}</small>`;
+      }
+
+      function loadCustomerSales() {
+        const name = document.getElementById("customerSelect").value;
+        if (!name) {
+          clearCustomerView();
+          return;
+        }
+
+        const table = document.getElementById("salesDetailTable");
+        while (table.rows.length > 1) table.deleteRow(1);
+
+        const customerSales = sales.filter((s) => s.customer === name);
+        if (customerSales.length === 0) {
+          document.getElementById(
+            "saleCustomer"
+          ).textContent = `អតិថិជន៖ ${name}`;
+          document.getElementById("saleDate").textContent = "កាលបរិច្ឆេទ៖ --";
+          document.getElementById("detailTotalBox").textContent =
+            "សរុប៖ " + formatTotal(0);
+          return;
+        }
+
+        const latest = customerSales[customerSales.length - 1];
+        document.getElementById(
+          "saleCustomer"
+        ).textContent = `អតិថិជន៖ ${name}`;
+        document.getElementById(
+          "saleDate"
+        ).textContent = `កាលបរិច្ឆេទ៖ ${latest.dateStr}`;
+        const total = customerSales.reduce((sum, s) => sum + s.total, 0);
+        document.getElementById("detailTotalBox").textContent =
+          "សរុប៖ " + formatTotal(total);
+
+        customerSales.forEach((sale) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${sale.code}</td>
+            <td>${sale.name}</td>
+            <td>${sale.qty}</td>
+            <td>${
+              currency === "usd"
+                ? `$${sale.price.toFixed(2)}`
+                : `${toRiel(sale.price).toLocaleString()} ៛`
+            }</td>
+            <td>${
+              currency === "usd"
+                ? `$${sale.total.toFixed(2)}`
+                : `${toRiel(sale.total).toLocaleString()} ៛`
+            }</td>
+            <td>
+              <button onclick="editSale(${sale.id})">កែ</button>
+              <button onclick="deleteSale(${sale.id})">លុប</button>
+            </td>
+          `;
+          table.appendChild(tr);
+        });
+      }
+
+      function clearCustomerView() {
+        document.getElementById("customerSelect").value = "";
+        document.getElementById("saleCustomer").textContent = "អតិថិជន៖ --";
+        document.getElementById("saleDate").textContent = "កាលបរិច្ឆេទ៖ --";
+        document.getElementById("detailTotalBox").textContent =
+          "សរុប៖ " + formatTotal(0);
+        const table = document.getElementById("salesDetailTable");
+        while (table.rows.length > 1) table.deleteRow(1);
+      }
+
+      function addStockItem() {
+        const code = document.getElementById("addCode").value.trim();
+        const name = document.getElementById("addName").value.trim();
+        const qty = parseInt(document.getElementById("addQty").value);
+        const price = parseFloat(document.getElementById("addPrice").value);
+
+        if (!code || !name || !qty || !price) {
+          return alert("បំពេញគ្រប់ចន្លោះដែលត្រូវការ!");
+        }
+
+        const item = stock.find((i) => i.code === code);
+        if (item) {
+          item.qty += qty;
+          item.price = price;
+          item.total = item.qty * item.price;
+        } else {
+          stock.push({ code, name, qty, price, total: qty * price });
+        }
+
+        saveData();
+        alert(" បានបន្ថែមទៅស្តុក!");
+        clearAddForm();
+        updateAddStockTime();
+        renderStockTable();
+      }
+
+      function clearAddForm() {
+        document.getElementById("addCode").value = "";
+        document.getElementById("addName").value = "";
+        document.getElementById("addQty").value = "";
+        document.getElementById("addPrice").value = "";
+        updateAddTotals();
+      }
+
+      function updateAddStockTime() {
+        const now = new Date();
+        document.getElementById(
+          "addStockTime"
+        ).innerHTML = `<small>កាលបរិច្ឆេទ៖ ${now.toLocaleString()}</small>`;
+      }
+
+      function updateAddTotals() {
+        const qty = parseFloat(document.getElementById("addQty").value) || 0;
+        const price =
+          parseFloat(document.getElementById("addPrice").value) || 0;
+        const total = qty * price;
+        document.getElementById("addTotalBox").textContent =
+          "សរុប៖ " + formatTotal(total);
+      }
+
+      function editSale(id) {
+        const sale = sales.find((s) => s.id === id);
+        const item = stock.find((i) => i.code === sale.code);
+        const newQty = prompt("កែចំនួន:", sale.qty);
+        if (newQty === null) return;
+        const qty = parseInt(newQty);
+        if (qty <= 0 || qty > sale.qty + item.qty)
+          return alert("ចំនួនមិនត្រឹមត្រូវ!");
+        item.qty += sale.qty - qty;
+        item.total = item.qty * item.price;
+        sale.qty = qty;
+        sale.total = qty * sale.price;
+        saveData();
+        loadCustomerSales();
+        renderStockTable();
+        updateTotalSale();
+      }
+
+      function deleteSale(id) {
+        if (!confirm("លុបការលក់នេះ?")) return;
+        const sale = sales.find((s) => s.id === id);
+        const item = stock.find((i) => i.code === sale.code);
+        item.qty += sale.qty;
+        item.total = item.qty * item.price;
+        sales = sales.filter((s) => s.id !== id);
+        saveData();
+        loadCustomerSales();
+        renderStockTable();
+        updateTotalSale();
+      }
+
+      function clearCurrentCustomerSales() {
+        const name = document.getElementById("customerSelect").value;
+        if (!name) return alert("ជ្រើសរើសអតិថិជន!");
+        if (!confirm(`លុបការលក់ទាំងអស់របស់ ${name}?`)) return;
+        const customerSales = sales.filter((s) => s.customer === name);
+        customerSales.forEach((sale) => {
+          const item = stock.find((i) => i.code === sale.code);
+          if (item) item.qty += sale.qty;
+        });
+        sales = sales.filter((s) => s.customer !== name);
+        saveData();
+        alert(`បានលុបការលក់របស់ "${name}"`);
+        clearCustomerView();
+        renderStockTable();
+        updateTotalSale();
+      }
+
+      function editStock(code) {
+        const item = stock.find((i) => i.code === code);
+        if (!item) return;
+        const newQty = prompt("ចំនួនថ្មី:", item.qty);
+        if (newQty === null) return;
+        const price =
+          parseFloat(prompt("តម្លៃថ្មី:", item.price)) || item.price;
+        item.qty = parseInt(newQty);
+        item.price = price;
+        item.total = item.qty * item.price;
+        saveData();
+        renderStockTable();
+      }
+
+      function deleteStock(code) {
+        if (!confirm("លុបទំនិញនេះ?")) return;
+        stock = stock.filter((i) => i.code !== code);
+        saveData();
+        renderStockTable();
+      }
+
+      window.onload = function () {
+        document.getElementById("dashboard").classList.remove("hidden");
+
+        currency = localStorage.getItem("currency") || "usd";
+        rielRate = parseInt(localStorage.getItem("rielRate")) || 4100;
+
+        document.getElementById("currencyUSD").checked = currency === "usd";
+        document.getElementById("currencyRiel").checked = currency === "riel";
+        document.getElementById("rielRate").value = rielRate;
+
+        updateAllTotals();
+        renderStockTable();
+        updateCustomerList();
+        updateCustomerSelect();
+      };
+    </script>
+
+    <!-- ✅ Firebase Integration with NEW config -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getDatabase,
+        ref,
+        set,
+        get,
+        onValue,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyACNa2-isAxDJmY38lOj6WHous36Ve3RF4",
+        authDomain: "sale-574ec.firebaseapp.com",
+        projectId: "sale-574ec",
+        storageBucket: "sale-574ec.firebasestorage.app",
+        messagingSenderId: "365182982195",
+        appId: "1:365182982195:web:2710b73d31baead6812b46",
+        measurementId: "G-WESGDWV1DS",
+        databaseURL: "https://sale-574ec-default-rtdb.firebaseio.com",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+      const stockRef = ref(db, "data/stock");
+      const salesRef = ref(db, "data/sales");
+      const settingsRef = ref(db, "data/settings");
+
+      const originalSaveData = window.saveData;
+      window.saveData = function () {
+        originalSaveData();
+
+        set(stockRef, stock).catch((err) =>
+          console.error("Failed to save stock to Firebase:", err)
+        );
+        set(salesRef, sales).catch((err) =>
+          console.error("Failed to save sales to Firebase:", err)
+        );
+        set(settingsRef, { currency, rielRate }).catch((err) =>
+          console.error("Failed to save settings to Firebase:", err)
+        );
+      };
+
+      onValue(stockRef, (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          stock = Object.values(data);
+          localStorage.setItem("stock", JSON.stringify(stock));
+          renderStockTable();
+        }
+      });
+
+      onValue(salesRef, (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          sales = Object.values(data);
+          localStorage.setItem("sales", JSON.stringify(sales));
+          updateCustomerList();
+          updateCustomerSelect();
+          updateTotalSale();
+        }
+      });
+
+      onValue(settingsRef, (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          currency = data.currency || "usd";
+          rielRate = data.rielRate || 4100;
+          localStorage.setItem("currency", currency);
+          localStorage.setItem("rielRate", rielRate);
+          document.getElementById("currencyUSD").checked = currency === "usd";
+          document.getElementById("currencyRiel").checked = currency === "riel";
+          document.getElementById("rielRate").value = rielRate;
+          updateAllTotals();
+        }
+      });
+
+      window.addEventListener("load", () => {
+        get(stockRef).then((snapshot) => {
+          if (snapshot.exists()) {
+            stock = Object.values(snapshot.val());
+            localStorage.setItem("stock", JSON.stringify(stock));
+            renderStockTable();
+          }
+        });
+        get(salesRef).then((snapshot) => {
+          if (snapshot.exists()) {
+            sales = Object.values(snapshot.val());
+            localStorage.setItem("sales", JSON.stringify(sales));
+            updateCustomerList();
+            updateCustomerSelect();
+            updateTotalSale();
+          }
+        });
+        get(settingsRef).then((snapshot) => {
+          const data = snapshot.val();
+          if (data) {
+            currency = data.currency || "usd";
+            rielRate = data.rielRate || 4100;
+            localStorage.setItem("currency", currency);
+            localStorage.setItem("rielRate", rielRate);
+            document.getElementById("currencyUSD").checked = currency === "usd";
+            document.getElementById("currencyRiel").checked = currency === "riel";
+            document.getElementById("rielRate").value = rielRate;
+            updateAllTotals();
+          }
+        });
+      });
+    </script>
+
+  </body>
+</html>
